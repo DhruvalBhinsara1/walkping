@@ -1,0 +1,2 @@
+# WalkPing app-ads.txt placeholder (replace with your Google AdMob publisher record before AdMob rollout)
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

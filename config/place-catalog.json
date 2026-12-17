@@ -1,0 +1,43 @@
+{
+  "version": 20261217,
+  "updatedAt": "2026-12-17",
+  "enabledCategories": [
+    "CAFE",
+    "BAKERY",
+    "DESSERT_SHOP",
+    "JUICE_BAR",
+    "STREET_FOOD",
+    "BOOKSHOP",
+    "STATIONERY",
+    "PUBLIC_LIBRARY",
+    "THRIFT_SHOP",
+    "PARK_VIEWPOINT"
+  ],
+  "countryOverrides": {
+    "IN": {
+      "enabledCategories": [
+        "CAFE",
+        "BAKERY",
+        "DESSERT_SHOP",
+        "JUICE_BAR",
+        "STREET_FOOD",
+        "BOOKSHOP",
+        "STATIONERY",
+        "PUBLIC_LIBRARY",
+        "THRIFT_SHOP",
+        "PARK_VIEWPOINT"
+      ],
+      "maxDistanceM": 1500
+    }
+  },
+  "catchRadiusMeters": 28.0,
+  "arrowSwitchMeters": 26.0,
+  "arrowRestoreMeters": 32.0,
+  "nightStartHour": 22,
+  "nightEndHour": 6,
+  "speedPauseKmh": 15.0,
+  "walkingPbMaxKmh": 7.0,
+  "pocketModeEnabled": true,
+  "findFriendsEnabled": true,
+  "trailsEnabled": true
+}

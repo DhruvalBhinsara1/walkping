@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WalkPing — Hot-or-Cold City Exploration with Doggy Ping</title>
+  <style>
+    :root {
+      --bg: #0D1114;
+      --card: #151C20;
+      --card-hi: #1C252B;
+      --text: #F2F6F7;
+      --muted: #8FA3AE;
+      --emerald: #4ADE80;
+      --emerald-dim: rgba(74, 222, 128, 0.14);
+      --amber: #FBBF24;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 80% 10%, rgba(74, 222, 128, 0.08), transparent 42%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 980px; margin: 0 auto; padding: 48px 20px 64px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--emerald-dim);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      color: var(--emerald);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0%,100%{ transform: scale(1); opacity: 1; } 50%{ transform: scale(1.4); opacity: 0.45; } }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+    }
+
+    h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.12; margin: 16px 0 14px; letter-spacing: -0.02em; }
+    .lead { color: #C4D0D7; font-size: 17px; margin: 0 0 22px; }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 780px) { .cta-row { justify-content: center; } }
+    .btn-primary {
+      background: var(--emerald);
+      color: #072212;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 140ms ease, box-shadow 140ms ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(74, 222, 128, 0.25); }
+    .btn-ghost {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: border-color 140ms ease, transform 140ms ease;
+    }
+    .btn-ghost:hover { border-color: rgba(74, 222, 128, 0.45); transform: translateY(-2px); }
+
+    .ping-stage {
+      background: linear-gradient(160deg, var(--card-hi), var(--card));
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+      transition: border-color 220ms ease, transform 220ms ease;
+    }
+    .ping-stage:hover { border-color: rgba(74, 222, 128, 0.38); }
+    #ping-lottie {
+      width: 210px;
+      height: 210px;
+      cursor: pointer;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #ping-lottie.hop { transform: translateY(-14px) scale(1.06); }
+
+    .speech {
+      background: #0F1519;
+      border: 1px solid rgba(74, 222, 128, 0.32);
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--text);
+      margin-top: 6px;
+      width: 100%;
+      text-align: center;
+    }
+    .mood-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .mood-btn {
+      background: #0F1519;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .mood-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.22); transform: translateY(-1px); }
+    .mood-btn.active { background: var(--emerald-dim); color: var(--emerald); border-color: rgba(74, 222, 128, 0.55); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(74, 222, 128, 0.28); }
+    .card h2 { margin-top: 0; font-size: 19px; }
+    a { color: var(--emerald); }
+    ul { padding-left: 18px; color: var(--muted); margin-bottom: 0; }
+    footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dot, .btn-primary, .btn-ghost, .card, #ping-lottie { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div>
+        <span class="badge"><span class="dot"></span>ANDROID &bull; AGES 16+ &bull; ZERO MAP</span>
+        <h1>Walk toward the pulse with Doggy Ping.</h1>
+        <p class="lead">WalkPing picks a public cafe, bakery, bookshop, library, thrift shop, or scenic park within walking range and guides you there using stereo audio pings, haptics, and a precision arrow.</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="./privacy.html">Privacy &amp; Safety Promise</a>
+          <a class="btn-ghost" href="./config/place-catalog.json">Safe Place Catalog</a>
+        </div>
+      </div>
+
+      <div class="ping-stage">
+        <div id="ping-lottie" title="Tap Doggy Ping!"></div>
+        <div id="ping-speech" class="speech">Hey walker! Tap me or pick a mood to say hi!</div>
+        <div class="mood-bar" id="mood-bar">
+          <button class="mood-btn active" data-file="ping_happy_wave.json" data-quip="Hey walker! Ready to sniff out a hidden gem?">Wave</button>
+          <button class="mood-btn" data-file="ping_sniff_search.json" data-quip="Picking up a warm trail right around the corner...">Sniff</button>
+          <button class="mood-btn" data-file="ping_celebrate.json" data-quip="Woohoo! New spot stamped in your Passport!">Dance</button>
+          <button class="mood-btn" data-file="ping_thinking.json" data-quip="Hmm... maybe a quiet bookshop or espresso stop?">Think</button>
+          <button class="mood-btn" data-file="ping_sleep.json" data-quip="Zzz... listening softly in Pocket Mode.">Sleep</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Hot-or-Cold Navigation</h2>
+        <ul>
+          <li>One bold directional arrow, dynamic heat colors, and pulsing rings up close (&le; 26 m).</li>
+          <li>Stereo Audio Compass pans pings gently toward the target over ducked music.</li>
+          <li>Pocket Mode lets you walk heads-up with eyes on your surroundings.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Privacy &amp; Safety Promise</h2>
+        <ul>
+          <li>Solo hunts run 100% on-device with no account and zero route history uploads.</li>
+          <li>Friend Radar shares peer-to-peer over Bluetooth &amp; Wi-Fi Direct, ending automatically after 30 minutes.</li>
+          <li>Strict youth-safe allowlist (zero bars, liquor stores, nightlife, or private land).</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      <span>WalkPing &bull; Hosted on GitHub Pages &bull; Zero servers, zero route logs</span>
+      <span>
+        <a href="./privacy.html">Privacy Policy</a> &middot;
+        <a href="./delete-account.html">Account &amp; Data Deletion</a> &middot;
+        <a href="./config/partner-offers.json">Pilot Perks</a>
+      </span>
+    </footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    (function () {
+      const stage = document.getElementById("ping-lottie");
+      const speech = document.getElementById("ping-speech");
+      const buttons = document.querySelectorAll(".mood-btn");
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let anim = null;
+
+      function loadMood(file, quip) {
+        speech.textContent = quip;
+        if (!window.lottie) {
+          stage.innerHTML = '<div style="display:grid;place-items:center;height:100%;color:#4ADE80;font-weight:700;">Doggy Ping</div>';
+          return;
+        }
+        if (anim) anim.destroy();
+        anim = window.lottie.loadAnimation({
+          container: stage,
+          renderer: "svg",
+          loop: !reduced,
+          autoplay: !reduced,
+          path: "./assets/lottie/" + file
+        });
+      }
+
+      stage.addEventListener("click", function () {
+        stage.classList.remove("hop");
+        void stage.offsetWidth;
+        stage.classList.add("hop");
+        setTimeout(() => stage.classList.remove("hop"), 240);
+        speech.textContent = "Woof! Ready for your next 10-minute neighborhood walk!";
+      });
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          buttons.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          loadMood(btn.dataset.file, btn.dataset.quip);
+        });
+      });
+
+      loadMood("ping_happy_wave.json", "Hey walker! Ready to sniff out a hidden gem?");
+    })();
+  </script>
+</body>
+</html>

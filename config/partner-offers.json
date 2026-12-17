@@ -1,0 +1,46 @@
+{
+  "version": 20261218,
+  "maxPerOfferPerDay": 1,
+  "offers": [
+    {
+      "offerId": "offer_canara_10",
+      "partnerName": "Canara Coffee House",
+      "neighbourhood": "Athwa",
+      "category": "cafe",
+      "headline": "10% off filter coffee",
+      "perkDetail": "Show counter pass after catching any Café or Bakery spot today.",
+      "codePrefix": "WPCN",
+      "validHours": "08:00-22:00"
+    },
+    {
+      "offerId": "offer_saffron_bun",
+      "partnerName": "Saffron Crust Bakery",
+      "neighbourhood": "Ghod Dod",
+      "category": "bakery",
+      "headline": "Free cinnamon mini-bun",
+      "perkDetail": "Complimentary treat with any beverage • Limit 1 per walker per day.",
+      "codePrefix": "WPSC",
+      "validHours": "08:00-21:30"
+    },
+    {
+      "offerId": "offer_kitab_bookmark",
+      "partnerName": "Kitab Corner Books",
+      "neighbourhood": "City Light",
+      "category": "bookshop",
+      "headline": "Free art bookmark",
+      "perkDetail": "Pick a hand-printed WalkPing bookmark at the front desk.",
+      "codePrefix": "WPKB",
+      "validHours": "09:30-21:00"
+    },
+    {
+      "offerId": "offer_citrus_refill",
+      "partnerName": "Citrus Press Juice Studio",
+      "neighbourhood": "Parle Point",
+      "category": "juice_bar",
+      "headline": "₹30 off cold-pressed juice",
+      "perkDetail": "Reward after a morning or Golden Hour walk • Counter check only.",
+      "codePrefix": "WPCP",
+      "validHours": "09:00-22:00"
+    }
+  ]
+}
